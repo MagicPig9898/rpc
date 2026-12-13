@@ -1,0 +1,40 @@
+// 指定 Protobuf 语法版本为 proto3
+// proto3 是目前广泛使用的 Protobuf 语法版本
+syntax = "proto3";
+
+// 定义当前 proto 文件所属的包名
+// 主要用于区分不同 proto 文件中的同名消息和服务
+package user;
+
+// 指定生成 Go 代码时使用的 Go 包路径和包名
+// 本 demo 中 client 和 server 是两个独立的 go module，各自拥有一份生成代码，
+// 因此重新生成时需要分别在各自 module 下执行 protoc（见 README）。
+// - 生成到 client 时：option go_package = "example.com/grpcdemo/client/gen/user;user";
+// - 生成到 server 时：option go_package = "example.com/grpcdemo/server/gen/user;user";
+// 下面默认写 server 侧（两个 module 用同一个 proto，仅 go_package 不同）。
+// ;号前是import路径，;号后是包名
+// ;号后不写默认取路径最后一段，也就是user做包名
+option go_package = "example.com/grpcdemo/server/gen/user;user";
+
+
+
+// 定义一个名为 UserService 的 RPC 服务
+service UserService {
+  // 定义 GetUser RPC 方法
+  // 参数：GetUserRequest（客户端发送的请求）
+  // 返回值：GetUserResponse（服务端返回的响应）
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+}
+
+
+// 定义获取用户信息的请求消息
+message GetUserRequest {
+  int64 uid = 1; // = 1 表示该字段在 Protobuf 二进制编码中的字段编号
+}
+
+// 定义获取用户信息的响应消息
+message GetUserResponse {
+  int64 uid = 1;
+  string name = 2;
+  int32 age = 3;
+}

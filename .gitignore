@@ -1,0 +1,25 @@
+# Go 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+
+# Python（README 中提到的 pyclient 若后续补齐）
+.venv/
+__pycache__/
+*.pyc
+
+# Java 构建产物（README 中提到的 javaclient 若后续补齐）
+target/
+
+# 操作系统
+.DS_Store
+Thumbs.db

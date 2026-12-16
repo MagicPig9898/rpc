@@ -1,0 +1,28 @@
+// 指定 Protobuf 语法版本为 proto3
+syntax = "proto3";
+
+// 定义当前 proto 文件所属的包名，用于区分不同 proto 文件中的同名消息和服务
+package order;
+
+// 指定生成 Go 代码时使用的 Go 包路径和包名
+option go_package = "example.com/grpcdemo/server/gen/order;order";
+
+// 定义订单服务
+service OrderService {
+  // 根据用户 ID 查询订单
+  rpc GetOrderByUser(GetOrderByUserRequest) returns (GetOrderByUserResponse);
+}
+
+// 定义查询订单的请求消息
+message GetOrderByUserRequest {
+  int64 uid = 1; // 用户 ID
+}
+
+// 定义查询订单的响应消息
+message GetOrderByUserResponse {
+  int64 order_id = 1;      // 订单 ID
+  int64 uid = 2;           // 用户 ID
+  string product_name = 3; // 商品名称
+  int32 count = 4;         // 商品数量
+  string status = 5;       // 订单状态
+}

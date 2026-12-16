@@ -85,6 +85,8 @@ Go 代码生成前置：`protoc` 在 PATH 中，且 `protoc-gen-go`、`protoc-ge
 
 ### 生成到 server
 
+生成 `user.proto`：
+
 ```powershell
 cd D:\github\RPC\demo\server
 protoc -I ..\proto `
@@ -94,12 +96,29 @@ protoc -I ..\proto `
        --go-grpc_opt=module=example.com/grpcdemo/server `
        user.proto
 # 产物：server\gen\user\user.pb.go、user_grpc.pb.go
-# 这条命令让 protoc 把 demo/proto/user.proto 编译成 Go 消息代码（protoc-gen-go）和 Go gRPC 桩代码（protoc-gen-go-grpc），并借助 module=example.com/grpcdemo/server 这个参数，把生成文件放进当前 module 根目录下的 gen/user/ 里。
+```
+
+生成 `order.proto`：
+
+```powershell
+cd D:\github\RPC\demo\server
+protoc -I ..\proto `
+       --go_out=. `
+       --go_opt=module=example.com/grpcdemo/server `
+       --go-grpc_out=. `
+       --go-grpc_opt=module=example.com/grpcdemo/server `
+       order.proto
+# 产物：server\gen\order\order.pb.go、order_grpc.pb.go
+```
+
+```text
+# 两条命令参数含义相同，只是输入文件不同：
+# 这条命令让 protoc 把 .proto 编译成 Go 消息代码（protoc-gen-go）和 Go gRPC 桩代码（protoc-gen-go-grpc），并借助 module=example.com/grpcdemo/server 这个参数，把生成文件放进当前 module 根目录下的 gen/<proto 包名>/ 里。
 # protoc	Protobuf 编译器本体（只负责解析 + 调度插件，本身不生成 Go 代码）
 # -I ..\proto	告诉 protoc 去哪个目录找 .proto 文件
 # --go_out=. / --go-grpc_out=.	指定用哪个插件、产物根目录放哪，= 后面的 . 是产物根目录，即当前目录 demo\server；protoc 的约定：--<名字>_out 表示“去 PATH 里找一个叫 protoc-gen-<名字> 的可执行插件
 # --go_opt=... / --go-grpc_opt=...	分别给上面两个插件传参
-# user.proto	要编译的输入文件（相对 -I 目录解析）
+# user.proto / order.proto	要编译的输入文件（相对 -I 目录解析）
 ```
 
 ### 生成到 client
